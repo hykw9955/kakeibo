@@ -15,7 +15,7 @@ pub fn init_db<P: AsRef<Path>>(path: P) -> Result<()> {
     conn.execute(
         "CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT, -- 自動で増える識別番号（1, 2, 3...）
-            name TEXT NOT NULL                    -- ユーザーの名前（自分、彼女など）
+            name TEXT NOT NULL                    -- ユーザーの名前（自分、パートナーなど）
         )",
         [], // 追加のパラメータがない場合は空にします。
     )?;
@@ -70,11 +70,10 @@ pub fn init_db<P: AsRef<Path>>(path: P) -> Result<()> {
 // アプリケーションが最初に必要とする基本的なデータを登録する関数です。
 // すでにデータがある場合は、二重に登録されないようにチェックしながら行います。
 fn seed_data(conn: &Connection) -> Result<()> {
-    // ユーザーが一人もいない場合、初期ユーザー「自分」と「彼女」を登録します。
+    // ユーザーが一人もいない場合、初期ユーザー「自分」を登録します。
     let user_count: i64 = conn.query_row("SELECT COUNT(*) FROM users", [], |r| r.get(0))?;
     if user_count == 0 {
         conn.execute("INSERT INTO users (name) VALUES (?)", ["自分"])?;
-        conn.execute("INSERT INTO users (name) VALUES (?)", ["彼女"])?;
     }
 
     // カテゴリが一つもない場合、標準的なカテゴリをいくつか登録します。

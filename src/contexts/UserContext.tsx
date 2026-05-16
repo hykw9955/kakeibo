@@ -5,7 +5,7 @@ import { invoke } from "@tauri-apps/api/core";
 // ユーザー1人分のデータの形を定義します。
 interface User {
   id: number;     // 識別番号
-  name: string;   // 名前（自分、彼女など）
+  name: string;   // 名前（自分、パートナーなど）
 }
 
 // 他のコンポーネント（画面パーツ）から利用できる「ユーザー情報の詰め合わせ」を定義します。

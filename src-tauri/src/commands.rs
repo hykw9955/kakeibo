@@ -43,7 +43,7 @@ pub struct ImportHistory {
 #[derive(Debug, Serialize, Deserialize)]
 pub struct User {
     pub id: i32,     // ユーザーID
-    pub name: String, // 名前（自分、彼女など）
+    pub name: String, // 名前（自分、パートナーなど）
 }
 
 // 月ごとの集計結果をまとめるデータ構造です。
@@ -177,7 +177,7 @@ pub fn delete_import(state: State<'_, DbState>, file_name: String, user_id: i32)
     Ok(())
 }
 
-// 登録されているユーザー一覧（「自分」「彼女」など）を取得するコマンドです。
+// 登録されているユーザー一覧（「自分」「パートナー」など）を取得するコマンドです。
 #[tauri::command]
 pub fn get_users(state: State<'_, DbState>) -> Result<Vec<User>, String> {
     let conn = state.conn.lock().unwrap();
