@@ -144,7 +144,7 @@ export default function CalendarView() {
         <Grid container columns={7}>
           {/* 曜日のヘッダー行 */}
           {["日", "月", "火", "水", "木", "金", "土"].map((day) => (
-            <Grid key={day} item xs={1} sx={{ textAlign: "center", fontWeight: "bold", py: 2, bgcolor: alpha("#10b981", 0.05) }}>
+            <Grid key={day} size={1} sx={{ textAlign: "center", fontWeight: "bold", py: 2, bgcolor: alpha("#10b981", 0.05) }}>
               {day}
             </Grid>
           ))}
@@ -155,7 +155,7 @@ export default function CalendarView() {
             return (
               <Grid
                 key={i}
-                item xs={1}
+                size={1}
                 sx={{
                   height: 120, // マスの高さ
                   border: "0.5px solid",

@@ -13,7 +13,7 @@ test.beforeAll(async () => {
   await viteServer.listen();
 
   // バイナリが存在する場合のみ起動を試みる
-  const binaryPath = './src-tauri/target/debug/sample-app';
+  const binaryPath = './src-tauri/target/debug/kakeibo';
   try {
     tauriProcess = spawn(binaryPath, [], {
       env: { ...process.env, TAURI_WEBVIEW_URL: 'http://localhost:1420' },

@@ -327,7 +327,7 @@ export default function TransactionList() {
                   </TableSortLabel>
                 </TableCell>
                 <TableCell align="center">操作</TableCell>
-              </TableRow> head
+              </TableRow>
             </TableHead>
             <TableBody>
               {/* 計算済みの明細リストを1行ずつループして表示します */}

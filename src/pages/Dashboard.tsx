@@ -121,7 +121,7 @@ export default function Dashboard() {
       {/* 収入・支出・残高を表示する3つのカードエリア */}
       <Grid container spacing={3} sx={{ mb: 5 }}>
         {/* --- 収入カード --- */}
-        <Grid item xs={12} md={4}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <Card sx={{ 
             background: "linear-gradient(135deg, #10b981 0%, #059669 100%)", // 鮮やかな緑のグラデーション
             color: "white",
@@ -141,7 +141,7 @@ export default function Dashboard() {
         </Grid>
 
         {/* --- 支出合計カード --- */}
-        <Grid item xs={12} md={4}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <Card sx={{ 
             background: "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)", // 情熱的な赤のグラデーション
             color: "white",
@@ -160,7 +160,7 @@ export default function Dashboard() {
         </Grid>
 
         {/* --- 収支残高カード --- */}
-        <Grid item xs={12} md={4}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <Card sx={{ 
             // 黒字なら青、赤字ならグレーのグラデーションにします
             background: balance >= 0 
@@ -187,7 +187,7 @@ export default function Dashboard() {
       {/* グラフを表示するエリア */}
       <Grid container spacing={4}>
         {/* --- 左側: 支出の内訳（円グラフ） --- */}
-        <Grid item xs={12} lg={5}>
+        <Grid size={{ xs: 12, lg: 5 }}>
           <Paper sx={{ p: 4, borderRadius: 4, height: 450, display: "flex", flexDirection: "column" }}>
             <Typography variant="h6" sx={{ mb: 3, fontWeight: 700 }}>
               支出の内訳
@@ -223,7 +223,7 @@ export default function Dashboard() {
         </Grid>
 
         {/* --- 右側: カテゴリ別支出（棒グラフ） --- */}
-        <Grid item xs={12} lg={7}>
+        <Grid size={{ xs: 12, lg: 7 }}>
           <Paper sx={{ p: 4, borderRadius: 4, height: 450, display: "flex", flexDirection: "column" }}>
             <Typography variant="h6" sx={{ mb: 3, fontWeight: 700 }}>
               カテゴリ別支出
